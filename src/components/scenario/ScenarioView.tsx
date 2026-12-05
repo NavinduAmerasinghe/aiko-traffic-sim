@@ -138,7 +138,7 @@ export function ScenarioView() {
     <div className="min-h-screen bg-bg-base font-sans text-text-primary">
       <header className="flex flex-col gap-2 border-b border-border-subtle px-4 py-3 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
-          <h1 className="text-base font-semibold">AIKO · Speed-limit scenarios</h1>
+          <h1 className="text-base font-semibold">Speed-limit changes</h1>
           <select
             aria-label="Area"
             value={area}
@@ -152,9 +152,9 @@ export function ScenarioView() {
             ))}
           </select>
         </div>
-        <span className="rounded-full border border-border-subtle px-3 py-1 text-xs text-text-muted">
+        {/* <span className="rounded-full border border-border-subtle px-3 py-1 text-xs text-text-muted">
           Based on {model.n_comparisons} real limit changes, 23 Sep – 1 Oct 2026
-        </span>
+        </span> */}
       </header>
 
       <main className="flex flex-col gap-4 p-4 lg:h-[calc(100vh-6.75rem)] lg:flex-row">

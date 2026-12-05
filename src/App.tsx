@@ -7,7 +7,7 @@ type Tab = "scenario" | "network";
 
 const TABS: { id: Tab; label: string; title?: string }[] = [
   { id: "scenario", label: "Scenario" },
-  { id: "network", label: "Road closure (model)", title: CLOSURE_BANNER },
+  { id: "network", label: "Road closure", title: CLOSURE_BANNER },
 ];
 
 export default function App() {

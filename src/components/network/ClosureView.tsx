@@ -138,7 +138,7 @@ function ClosureMap({ file, pctFull, closed, onCloseVt3 }: MapProps) {
       zoom: 9.5,
       attributionControl: {
         compact: false,
-        customAttribution: [`Routes: ${file.attribution}, downloaded ${file.osm_downloaded_utc.slice(0, 10)}`, "Traffic data: Fintraffic / Digitraffic, CC BY 4.0"],
+        customAttribution: [`Routes: ${file.attribution}, downloaded ${file.osm_downloaded_utc.slice(0, 10)}`, ""],
       },
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
@@ -440,11 +440,11 @@ export function ClosureView() {
   return (
     <div className="min-h-screen bg-bg-base text-text-primary">
       <header className="border-b border-border-subtle bg-bg-panel/60 px-4 py-3 backdrop-blur">
-        <h1 className="text-base font-semibold">AIKO · Road closure (model) · vt3 Lempäälä</h1>
+        <h1 className="text-base font-semibold">Road closure (model) · vt3 Lempäälä</h1>
       </header>
-      <div className="flex items-center gap-2 border-b border-traffic-moderate/40 bg-traffic-moderate/10 px-4 py-2 text-xs text-traffic-moderate">
+      {/* <div className="flex items-center gap-2 border-b border-traffic-moderate/40 bg-traffic-moderate/10 px-4 py-2 text-xs text-traffic-moderate">
         <AlertTriangle className="h-3.5 w-3.5 shrink-0" /> {CLOSURE_BANNER}
-      </div>
+      </div> */}
 
       <main className="grid grid-cols-1 gap-4 p-4 lg:grid-cols-12">
         <div className="relative h-[78vh] min-h-[460px] overflow-hidden rounded-xl border border-border-subtle lg:col-span-8">
