@@ -2,12 +2,14 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { ScenarioView } from "@/components/scenario/ScenarioView";
 import { CLOSURE_BANNER, ClosureView } from "@/components/network/ClosureView";
+import { INCIDENT_BANNER, IncidentView } from "@/components/incident/IncidentView";
 
-type Tab = "scenario" | "network";
+type Tab = "scenario" | "network" | "incident";
 
 const TABS: { id: Tab; label: string; title?: string }[] = [
   { id: "scenario", label: "Scenario" },
   { id: "network", label: "Road closure", title: CLOSURE_BANNER },
+  { id: "incident", label: "Incident", title: INCIDENT_BANNER },
 ];
 
 export default function App() {
@@ -29,7 +31,7 @@ export default function App() {
           </button>
         ))}
       </nav>
-      {tab === "scenario" ? <ScenarioView /> : <ClosureView />}
+      {tab === "scenario" ? <ScenarioView /> : tab === "network" ? <ClosureView /> : <IncidentView />}
     </div>
   );
 }
