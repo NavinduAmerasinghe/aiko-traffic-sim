@@ -138,7 +138,7 @@ export function ScenarioView() {
     <div className="min-h-screen bg-bg-base font-sans text-text-primary">
       <header className="flex flex-col gap-2 border-b border-border-subtle px-4 py-3 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
-          <h1 className="text-base font-semibold">Speed-limit changes</h1>
+          <h1 className="font-serif text-xl font-semibold tracking-tight">Speed-limit changes</h1>
           <select
             aria-label="Area"
             value={area}
@@ -200,7 +200,7 @@ export function ScenarioView() {
           <div className="absolute inset-0 bg-black/50" onClick={() => setDrawerOpen(false)} />
           <aside role="dialog" aria-label="How we know" className="relative h-full w-full max-w-[560px] space-y-6 overflow-y-auto border-l border-border-subtle bg-bg-panel p-6 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-text-primary">How we know</h2>
+              <h2 className="font-serif text-lg font-semibold text-text-primary">How we know</h2>
               <button onClick={() => setDrawerOpen(false)} aria-label="Close" className="rounded-md p-1 text-text-muted hover:text-text-primary">
                 <X className="h-4 w-4" />
               </button>

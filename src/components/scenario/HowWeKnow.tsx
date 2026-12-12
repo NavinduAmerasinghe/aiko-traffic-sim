@@ -5,8 +5,8 @@ import { HOURS, STEP_KMH, formatEffect, hourLabel, placeName } from "@/utils/sce
 
 /** Round speed ticks for the y axis. */
 const SPEED_TICKS = [20, 50, 80, 110];
-const GREY = "#9aa7bd";
-const BLUE = "#3b82f6";
+const GREY = "#4A6267";
+const BLUE = "#1C7C87";
 
 /** "Speed through the day": median speed with the band of the days, the limit as a step line, the scenario at the chosen hour. */
 function SpeedThroughDay({ normal, effect, selection, signs }: { normal: NormalConditions | undefined; effect: MetricStats | undefined; selection: ScenarioSelection; signs: string }) {
@@ -32,24 +32,24 @@ function SpeedThroughDay({ normal, effect, selection, signs }: { normal: NormalC
 
   return (
     <section className="space-y-3">
-      <h3 className="text-sm font-medium text-text-primary">Speed through the day</h3>
+      <h3 className="font-serif text-base font-semibold text-text-primary">Speed through the day</h3>
       {!normal ? (
         <p className="text-sm text-text-muted">No traffic data for this station.</p>
       ) : (
         <ResponsiveContainer width="100%" height={240}>
           <ComposedChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
-            <CartesianGrid stroke="#212a3a" vertical={false} />
+            <CartesianGrid stroke="#D6DFE1" vertical={false} />
             <XAxis dataKey="hour" {...axisProps} interval={2} />
             <YAxis {...axisProps} ticks={SPEED_TICKS} domain={[SPEED_TICKS[0], (max: number) => Math.max(SPEED_TICKS[SPEED_TICKS.length - 1], Math.ceil(max / 10) * 10)]} />
             <Tooltip
-              contentStyle={{ background: "#161d2b", border: "1px solid #2c374a", fontSize: 12 }}
+              contentStyle={{ background: "#F3F6F6", border: "1px solid #BCCACD", fontSize: 12 }}
               labelFormatter={(label) => `${label}:00`}
               formatter={(value: number | [number, number], name: string) => [Array.isArray(value) ? `${value[0]}–${value[1]} km/h` : `${value} km/h`, name]}
             />
             <ReferenceLine x={String(h).padStart(2, "0")} stroke={BLUE} strokeDasharray="4 3" strokeOpacity={0.6} />
             <Area name="Range of the days" dataKey="range" stroke="none" fill={GREY} fillOpacity={0.15} connectNulls={false} />
             <Line name="Median speed" type="monotone" dataKey="median" stroke={GREY} strokeWidth={2} dot={false} connectNulls={false} />
-            <Line name="Limit" type="stepAfter" dataKey="limit" stroke="#5f6b82" strokeWidth={1.25} strokeDasharray="5 4" dot={false} connectNulls={false} />
+            <Line name="Limit" type="stepAfter" dataKey="limit" stroke="#6E8489" strokeWidth={1.25} strokeDasharray="5 4" dot={false} connectNulls={false} />
             <Scatter name="With the change (95 % range)" dataKey="scenario" fill={BLUE}>
               <ErrorBar dataKey="error" width={6} strokeWidth={1.5} stroke={BLUE} direction="y" />
             </Scatter>
@@ -95,7 +95,7 @@ export function HowWeKnow({ model, selection, direction, normal, cell, downstrea
       <SpeedThroughDay normal={normal} effect={isChange ? cell?.metrics.mean_speed : undefined} selection={selection} signs={signs} />
 
       <section className="space-y-2">
-        <h3 className="text-sm font-medium text-text-primary">Method</h3>
+        <h3 className="font-serif text-base font-semibold text-text-primary">Method</h3>
         <p className="text-sm leading-relaxed text-text-secondary">
           Every number comes from real changes the variable speed-limit signs made between 23 Sep and 1 Oct 2026 ({model.n_comparisons} in all). Each
           effect is the change at the station in the first 15 minutes minus the change at a nearby control station before the signs, pooled over all
@@ -104,7 +104,7 @@ export function HowWeKnow({ model, selection, direction, normal, cell, downstrea
       </section>
 
       <section className="space-y-2">
-        <h3 className="text-sm font-medium text-text-primary">
+        <h3 className="font-serif text-base font-semibold text-text-primary">
           Effects of a {STEP_KMH} km/h {kind} on {roads}
         </h3>
         <div className="divide-y divide-border-subtle border-y border-border-subtle text-sm">
