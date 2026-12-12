@@ -20,7 +20,7 @@ const MAP_STYLE: maplibregl.StyleSpecification = {
   ],
 };
 
-const BLUE = "#3b82f6";
+const BLUE = "#1C7C87";
 
 interface Props {
   stations: Station[];
@@ -106,7 +106,7 @@ export function ScenarioMap({ stations, selected, afterZone, sign, signText, sig
         id: "stations",
         type: "circle",
         source: "stations",
-        paint: { "circle-radius": 4, "circle-color": "#9aa7bd", "circle-opacity": 0.7, "circle-stroke-color": "#0a0e14", "circle-stroke-width": 1 },
+        paint: { "circle-radius": 4, "circle-color": "#4A6267", "circle-opacity": 0.7, "circle-stroke-color": "#E6EBEC", "circle-stroke-width": 1 },
       });
       const hover = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 10 });
       map.on("mouseenter", "stations", (e) => {

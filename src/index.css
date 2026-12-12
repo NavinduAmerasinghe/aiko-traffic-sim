@@ -1,9 +1,91 @@
+/* Fonts are bundled (public/fonts, SIL Open Font License): the app needs no internet for them. */
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/open-sans-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/open-sans-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/open-sans-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/open-sans-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/open-sans-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/open-sans-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/open-sans-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/open-sans-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html,
@@ -14,52 +96,52 @@ body,
 
 body {
   margin: 0;
-  background: #0a0e14;
-  color: #e6edf5;
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #E6EBEC;
+  color: #13262A;
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Slim scrollbars that fit the dark theme */
+/* Slim scrollbars that fit the theme */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #2c374a transparent;
+  scrollbar-color: #BCCACD transparent;
 }
 *::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 *::-webkit-scrollbar-thumb {
-  background: #2c374a;
+  background: #BCCACD;
   border-radius: 8px;
 }
 
-/* MapLibre control theming to match the dark UI */
+/* MapLibre control theming to match the UI */
 .maplibregl-ctrl-group {
-  background: #161d2b !important;
-  border: 1px solid #2c374a !important;
+  background: #F3F6F6 !important;
+  border: 1px solid #BCCACD !important;
 }
 .maplibregl-ctrl-group button + button {
-  border-top: 1px solid #2c374a !important;
+  border-top: 1px solid #BCCACD !important;
 }
 .maplibregl-ctrl button .maplibregl-ctrl-icon {
-  filter: invert(1) hue-rotate(180deg) brightness(1.1);
+  filter: none;
 }
 .maplibregl-popup-content {
-  background: #161d2b !important;
-  color: #e6edf5 !important;
-  border: 1px solid #2c374a !important;
+  background: #F3F6F6 !important;
+  color: #13262A !important;
+  border: 1px solid #BCCACD !important;
   border-radius: 8px !important;
-  font-family: Inter, system-ui, sans-serif !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  font-family: "Open Sans", system-ui, sans-serif !important;
+  box-shadow: 0 8px 24px rgba(19, 38, 42, 0.12) !important;
 }
 .maplibregl-popup-tip {
-  border-top-color: #161d2b !important;
-  border-bottom-color: #161d2b !important;
+  border-top-color: #F3F6F6 !important;
+  border-bottom-color: #F3F6F6 !important;
 }
 .maplibregl-ctrl-attrib {
-  background: rgba(17, 23, 34, 0.8) !important;
+  background: rgba(255, 255, 255, 0.85) !important;
 }
 .maplibregl-ctrl-attrib a {
-  color: #9aa7bd !important;
+  color: #4A6267 !important;
 }

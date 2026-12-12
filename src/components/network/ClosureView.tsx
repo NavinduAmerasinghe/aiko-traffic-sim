@@ -36,8 +36,8 @@ const MAP_STYLE: maplibregl.StyleSpecification = {
 
 const MEASURED = "#22c55e";
 const MODELLED = "#eab308";
-const VT3_CLOSABLE = "#cbd5e1";
-const VT3_HOVER = "#ffffff";
+const VT3_CLOSABLE = "#5B7176";
+const VT3_HOVER = "#13262A";
 
 /** How full -> colour. */
 function fullColor(pct: number): string {
@@ -103,7 +103,7 @@ function Toggle<T extends string>({ options, value, onChange }: { options: { val
           key={o.value}
           title={o.title}
           onClick={() => onChange(o.value)}
-          className={cn("rounded px-1.5 py-0.5 text-[11px] font-medium", value === o.value ? "bg-accent text-white" : "text-text-secondary hover:text-text-primary")}
+          className={cn("rounded px-1.5 py-0.5 text-xs font-medium", value === o.value ? "bg-accent text-white" : "text-text-secondary hover:text-text-primary")}
         >
           {o.label}
         </button>
@@ -146,8 +146,8 @@ function ClosureMap({ file, pctFull, closed, onCloseVt3 }: MapProps) {
     map.on("load", () => {
       map.addSource("routes", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       const byKind = (kind: string): maplibregl.FilterSpecification => ["==", ["get", "kind"], kind];
-      map.addLayer({ id: "western", type: "line", source: "routes", filter: byKind("western"), paint: { "line-color": "#9aa7bd", "line-width": 3, "line-opacity": 0.8, "line-offset": 2 } });
-      map.addLayer({ id: "vt3-open", type: "line", source: "routes", filter: byKind("vt3_open"), paint: { "line-color": "#64748b", "line-width": 2.5, "line-opacity": 0.7, "line-offset": 2 } });
+      map.addLayer({ id: "western", type: "line", source: "routes", filter: byKind("western"), paint: { "line-color": "#4A6267", "line-width": 3, "line-opacity": 0.8, "line-offset": 2 } });
+      map.addLayer({ id: "vt3-open", type: "line", source: "routes", filter: byKind("vt3_open"), paint: { "line-color": "#6E8489", "line-width": 2.5, "line-opacity": 0.7, "line-offset": 2 } });
       map.addLayer({
         id: "vt3-closable",
         type: "line",
@@ -181,10 +181,10 @@ function ClosureMap({ file, pctFull, closed, onCloseVt3 }: MapProps) {
         el.className = "relative";
         const dot = document.createElement("div");
         dot.className = "h-3.5 w-3.5 rounded-full border-2 border-white shadow";
-        dot.style.backgroundColor = s.road === "vt3" ? "#ef4444" : "#3b82f6";
+        dot.style.backgroundColor = s.road === "vt3" ? "#ef4444" : "#1C7C87";
         const tag = document.createElement("div");
         tag.className =
-          "pointer-events-none absolute left-full top-1/2 ml-1.5 -translate-y-1/2 whitespace-nowrap rounded bg-bg-panel/95 px-1.5 py-0.5 text-[11px] font-medium text-text-primary shadow";
+          "pointer-events-none absolute left-full top-1/2 ml-1.5 -translate-y-1/2 whitespace-nowrap rounded bg-bg-panel/95 px-1.5 py-0.5 text-xs font-medium text-text-primary shadow";
         tag.textContent = `${id.replace("tms:", "")} ${s.road} ${s.name.split("_").slice(1).join(" ")}`;
         el.append(dot, tag);
         new maplibregl.Marker({ element: el }).setLngLat([s.lon, s.lat]).addTo(map);
@@ -365,7 +365,7 @@ export function ClosureView() {
           <span className="font-medium text-text-primary">
             st130 {DIRECTION_NAME[d]} <span className="font-normal text-text-muted">(towards {towards(d)})</span>
           </span>
-          {after && <span className={cn("text-[10px]", after.direction_closed ? "text-traffic-heavy" : "text-text-muted")}>{after.direction_closed ? "vt3 closed" : "vt3 open"}</span>}
+          {after && <span className={cn("text-xs", after.direction_closed ? "text-traffic-heavy" : "text-text-muted")}>{after.direction_closed ? "vt3 closed" : "vt3 open"}</span>}
         </div>
         <div className="flex justify-between gap-2">
           <span>Volume</span>
@@ -440,7 +440,7 @@ export function ClosureView() {
   return (
     <div className="min-h-screen bg-bg-base text-text-primary">
       <header className="border-b border-border-subtle bg-bg-panel/60 px-4 py-3 backdrop-blur">
-        <h1 className="text-base font-semibold">Road closure (model) · vt3 Lempäälä</h1>
+        <h1 className="font-serif text-xl font-semibold tracking-tight">Road closure (model) · vt3 Lempäälä</h1>
       </header>
       {/* <div className="flex items-center gap-2 border-b border-traffic-moderate/40 bg-traffic-moderate/10 px-4 py-2 text-xs text-traffic-moderate">
         <AlertTriangle className="h-3.5 w-3.5 shrink-0" /> {CLOSURE_BANNER}
@@ -451,14 +451,14 @@ export function ClosureView() {
           <ClosureMap file={file} pctFull={pctFull} closed={closed} onCloseVt3={() => setClosed("both")} />
 
           {/* Left panel */}
-          <div className="absolute left-3 top-3 max-h-[calc(100%-1.5rem)] w-[min(300px,calc(100%-4.5rem))] space-y-2.5 overflow-y-auto rounded-lg bg-bg-panel/95 p-2.5 text-[11px] text-text-secondary shadow">
+          <div className="absolute left-3 top-3 max-h-[calc(100%-1.5rem)] w-[min(300px,calc(100%-4.5rem))] space-y-2.5 overflow-y-auto rounded-lg bg-bg-panel/95 p-2.5 text-xs text-text-secondary shadow">
             <div>
               <div className="mb-0.5">When</div>
               <div className="flex gap-1.5">
                 <select
                   value={when}
                   onChange={(e) => setWhen(e.target.value)}
-                  className="h-6 min-w-0 flex-1 rounded border border-border-subtle bg-bg-base px-1 text-[11px] text-text-primary"
+                  className="h-6 min-w-0 flex-1 rounded border border-border-subtle bg-bg-base px-1 text-xs text-text-primary"
                   aria-label="Day"
                 >
                   <option value={TYPICAL}>Typical weekday</option>
@@ -472,7 +472,7 @@ export function ClosureView() {
                 <select
                   value={hour}
                   onChange={(e) => setHour(Number(e.target.value))}
-                  className="h-6 rounded border border-border-subtle bg-bg-base px-1 text-[11px] text-text-primary"
+                  className="h-6 rounded border border-border-subtle bg-bg-base px-1 text-xs text-text-primary"
                   aria-label="Hour"
                 >
                   {Array.from({ length: 24 }, (_, h) => (
@@ -483,7 +483,7 @@ export function ClosureView() {
                   ))}
                 </select>
               </div>
-              {isDay && <div className="mt-0.5 text-[10px] text-text-muted">Volumes measured that day; speed curves and heavy-vehicle shares typical.</div>}
+              {isDay && <div className="mt-0.5 text-xs text-text-muted">Volumes measured that day; speed curves and heavy-vehicle shares typical.</div>}
             </div>
 
             <div>
@@ -492,7 +492,7 @@ export function ClosureView() {
                 <button
                   onClick={() => setLimitStep(step - LIMIT_STEP)}
                   disabled={!canStep(step - LIMIT_STEP)}
-                  className="h-6 w-10 rounded border border-border-subtle bg-bg-base font-mono text-[11px] text-text-primary disabled:opacity-35"
+                  className="h-6 w-10 rounded border border-border-subtle bg-bg-base font-mono text-xs text-text-primary disabled:opacity-35"
                 >
                   −{LIMIT_STEP}
                 </button>
@@ -505,7 +505,7 @@ export function ClosureView() {
                 <button
                   onClick={() => setLimitStep(step + LIMIT_STEP)}
                   disabled={!canStep(step + LIMIT_STEP)}
-                  className="h-6 w-10 rounded border border-border-subtle bg-bg-base font-mono text-[11px] text-text-primary disabled:opacity-35"
+                  className="h-6 w-10 rounded border border-border-subtle bg-bg-base font-mono text-xs text-text-primary disabled:opacity-35"
                 >
                   +{LIMIT_STEP}
                 </button>
@@ -519,7 +519,7 @@ export function ClosureView() {
                   <div className="flex-1">
                     <Toggle options={CLOSED} value={closed} onChange={setClosed} />
                   </div>
-                  <button onClick={() => setClosed(null)} className="rounded-md border border-border-subtle bg-bg-base px-2 text-[11px] font-medium text-text-primary hover:border-accent">
+                  <button onClick={() => setClosed(null)} className="rounded-md border border-border-subtle bg-bg-base px-2 text-xs font-medium text-text-primary hover:border-accent">
                     Reopen
                   </button>
                 </div>
@@ -538,7 +538,7 @@ export function ClosureView() {
                     <span>Traffic that diverts</span>
                     <span className="font-mono text-text-primary">{divert} %</span>
                   </span>
-                  <input type="range" min={50} max={100} step={5} value={divert} onChange={(e) => setDivert(Number(e.target.value))} className="w-full accent-[#3b82f6]" />
+                  <input type="range" min={50} max={100} step={5} value={divert} onChange={(e) => setDivert(Number(e.target.value))} className="w-full accent-[#1C7C87]" />
                 </label>
                 <label className="block">
                   <span className="flex justify-between">
@@ -547,7 +547,7 @@ export function ClosureView() {
                       {st130Pct} / {100 - st130Pct} %
                     </span>
                   </span>
-                  <input type="range" min={0} max={100} step={5} value={st130Pct} onChange={(e) => setSt130Pct(Number(e.target.value))} className="w-full accent-[#3b82f6]" />
+                  <input type="range" min={0} max={100} step={5} value={st130Pct} onChange={(e) => setSt130Pct(Number(e.target.value))} className="w-full accent-[#1C7C87]" />
                 </label>
                 <div>
                   <div className="mb-0.5">st130 capacity per direction</div>
@@ -575,7 +575,7 @@ export function ClosureView() {
               </div>
             </details>
 
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 border-t border-border-subtle pt-1.5 text-[10px]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 border-t border-border-subtle pt-1.5 text-xs">
               <span className="flex items-center gap-1">
                 <span className="h-1 w-4 rounded" style={{ backgroundColor: VT3_CLOSABLE }} /> vt3 (click to close)
               </span>
@@ -588,7 +588,7 @@ export function ClosureView() {
                 <span className="h-1 w-4 rounded bg-[#ef4444]" /> st130 % full
               </span>
               <span className="flex items-center gap-1">
-                <span className="h-1 w-4 rounded bg-[#9aa7bd]" /> western route
+                <span className="h-1 w-4 rounded bg-[#4A6267]" /> western route
               </span>
             </div>
           </div>
@@ -628,7 +628,7 @@ export function ClosureView() {
                   <Dot measured={false} title={file.model.demand} />
                 </div>
               )}
-              <div className="flex items-center gap-3 border-t border-border-subtle pt-2 text-[10px] text-text-muted">
+              <div className="flex items-center gap-3 border-t border-border-subtle pt-2 text-xs text-text-muted">
                 <span className="flex items-center gap-1">
                   <span className="h-2 w-2 rounded-full" style={{ backgroundColor: MEASURED }} /> measured
                 </span>

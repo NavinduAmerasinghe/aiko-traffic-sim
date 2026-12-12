@@ -1,6 +1,6 @@
 export const axisProps = {
-  stroke: "#5f6b82",
-  tick: { fill: "#9aa7bd", fontSize: 11 },
+  stroke: "#6E8489",
+  tick: { fill: "#4A6267", fontSize: 11 },
   tickLine: false,
-  axisLine: { stroke: "#212a3a" },
+  axisLine: { stroke: "#D6DFE1" },
 } as const;
